@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Week 01 - Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial; max-width:960px; margin:2rem auto; padding:0 1rem;}
+    form{display:grid; gap:0.75rem; background:#fafafa; padding:1rem; border-radius:12px; border:1px solid #eee;}
+    fieldset{border:1px solid #ddd; border-radius:10px; padding:1rem;}
+    legend{padding:0 0.5rem;}
+    label{display:block; margin-bottom:0.25rem; font-weight:600;}
+    input[type=text], input[type=email], input[type=password], select, textarea{
+      width:100%; padding:0.5rem; border:1px solid #ccc; border-radius:8px;
+    }
+    .row{display:grid; grid-template-columns:1fr 1fr; gap:1rem;}
+    .actions{display:flex; gap:0.5rem; align-items:center;}
+    .hint{font-size:0.9rem; color:#666;}
+    .toggle{margin-bottom:1rem;}
+  </style>
+</head>
+<body>
+  <h1>Đăng ký tài khoản</h1>
+  <p class="hint">Chọn phương thức gửi: GET hoặc POST để so sánh HTTP Request/Response.</p>
+
+  <div class="toggle">
+    <label><input type="radio" name="method" value="get" checked> Gửi bằng GET</label>
+    <label><input type="radio" name="method" value="post"> Gửi bằng POST</label>
+  </div>
+
+  <form id="registrationForm" method="get" action="register">
+    <div class="row">
+      <div>
+        <label for="name">Họ tên</label>
+        <input id="name" name="name" type="text" required>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="password">Mật khẩu</label>
+        <input id="password" name="password" type="password" required>
+      </div>
+      <div>
+        <label for="facebook">Facebook</label>
+        <input id="facebook" name="facebook" type="text" placeholder="https://facebook.com/you">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="country">Quốc gia</label>
+        <select id="country" name="country">
+          <option value="VN">Việt Nam</option>
+          <option value="US">United States</option>
+          <option value="JP">Japan</option>
+        </select>
+      </div>
+      <div>
+        <label>Sở thích</label>
+        <label><input type="checkbox" name="hobbies" value="coding"> Lập trình</label>
+        <label><input type="checkbox" name="hobbies" value="music"> Âm nhạc</label>
+        <label><input type="checkbox" name="hobbies" value="sport"> Thể thao</label>
+      </div>
+    </div>
+
+    <fieldset>
+      <legend>Giới tính</legend>
+      <label><input type="radio" name="gender" value="male" required> Nam</label>
+      <label><input type="radio" name="gender" value="female"> Nữ</label>
+      <label><input type="radio" name="gender" value="other"> Khác</label>
+    </fieldset>
+
+    <div>
+      <label for="shortBio">Giới thiệu ngắn</label>
+      <textarea id="shortBio" name="shortBio" rows="4"></textarea>
+    </div>
+
+    <div class="actions">
+      <button type="submit">Gửi</button>
+      <button type="reset">Xóa</button>
+    </div>
+  </form>
+
+  <script>
+    // client-side validation example
+    document.getElementById('registrationForm').addEventListener('submit', function(e){
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if(!name || !email){
+        alert('Vui lòng nhập đầy đủ họ tên và email');
+        e.preventDefault();
+      }
+    });
+    // toggle GET/POST
+    const methodRadios = document.querySelectorAll('input[name=method]');
+    methodRadios.forEach(r => r.addEventListener('change', () => {
+      document.getElementById('registrationForm').method = document.querySelector('input[name=method]:checked').value;
+    }));
+  </script>
+
+  <hr>
+  <h2>Liên kết minh họa các bài</h2>
+  <ul>
+    <li><a href="hello">Bài 2: doGet() trả về text/html</a></li>
+    <li><a href="user-json">Bài 3: doGet() trả về application/json</a></li>
+    <li><a href="params">Bài 4: init-param & context-param</a></li>
+  </ul>
+</body>
+</html>
